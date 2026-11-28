@@ -4,6 +4,11 @@ All notable changes to the KrtuworksSteam plugin for Unreal Engine. Versions fol
 
 ## Unreleased
 
+## 1.0.20 - 2026-11-28
+
+### Changed
+- No change in this package: the SDK packages share one version, and this one fixes the JavaScript SDK, the Unity package and the Krtuworks plugin.
+
 ## 1.0.19 - 2026-11-28
 
 ### Changed
