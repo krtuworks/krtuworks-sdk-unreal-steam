@@ -284,9 +284,15 @@ namespace
 				Friends->ClearRichPresence();
 			}
 		}
+
+		std::uint32_t appId() override
+		{
+			ISteamUtils* Utils = SteamUtils();
+			return Utils != nullptr ? Utils->GetAppID() : 0;
+		}
 	};
 
-	/** The platform services the Krtuworks subsystem asks for: the sync over Steam, plus the ticket callback. */
+	/** The platform services the Krtuworks subsystem asks for: the sync over Steam, plus the ticket and purchase callbacks (heard from the start, so an early purchase answer is kept). */
 	class FSteamPlatformServices : public krtu::PlatformServices
 	{
 	public:
@@ -335,11 +341,22 @@ namespace
 			return &Sync;
 		}
 
+		krtu::PlatformPurchases* purchases() override
+		{
+			return &Sync;
+		}
+
 	private:
 		krtu::SteamAchievementSync Sync{std::make_unique<FSteamBackend>()};
 
 		STEAM_CALLBACK(FSteamPlatformServices, OnTicket, GetTicketForWebApiResponse_t);
+		STEAM_CALLBACK(FSteamPlatformServices, OnPurchaseAnswer, MicroTxnAuthorizationResponse_t);
 	};
+
+	void FSteamPlatformServices::OnPurchaseAnswer(MicroTxnAuthorizationResponse_t* Answer)
+	{
+		Sync.onMicroTxnAuthorization(Answer->m_unAppID, Answer->m_ulOrderID, Answer->m_bAuthorized != 0);
+	}
 
 	void FSteamPlatformServices::OnTicket(GetTicketForWebApiResponse_t* Answer)
 	{

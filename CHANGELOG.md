@@ -4,6 +4,11 @@ All notable changes to the KrtuworksSteam plugin for Unreal Engine. Versions fol
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-06
+
+### Added
+- The Steam overlay's answer to a purchase (`MicroTxnAuthorizationResponse_t`) reaches the Krtuworks plugin's purchase flow, from the moment the plugin starts.
+
 ## 1.1.1 - 2026-12-04
 
 ### Changed
