@@ -301,6 +301,11 @@ namespace
 			return Sync.webApiTicket();
 		}
 
+		std::optional<std::string> webApiTicketFor(const std::string& Identity) override
+		{
+			return Sync.webApiTicketFor(Identity);
+		}
+
 		void cancelWebApiTicket(const std::string& Ticket) override
 		{
 			Sync.cancelWebApiTicket(Ticket);

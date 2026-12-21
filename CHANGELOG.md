@@ -4,6 +4,11 @@ All notable changes to the KrtuworksSteam plugin for Unreal Engine. Versions fol
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-21
+
+### Added
+- A Steam web API ticket for any identity the core asks for (`webApiTicketFor`), so the game can hand its own server a licence proof made for `krtuworks-licence`.
+
 ## 1.2.0 - 2026-12-06
 
 ### Added
